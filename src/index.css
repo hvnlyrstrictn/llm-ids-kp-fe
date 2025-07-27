@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Urbanist', sans-serif;
+  }
+}
+
+:root {
+  --color-background    : #FAF9FE;
+  --color-surface       : #FFFFFF;
+  --color-outline       : #E5E5E5;
+  --color-danger        : #ED3939;
+  --color-primary       : #3E30D9;
+  --color-warning       : #F4933C;
+  --color-success       : #51B206;
+  --color-muted         : #868686;
+  --color-text          : #202C38;
+
+  font-family: "Urbanist", sans-serif;
+  /* Default CSS */
+  /* font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
+}
+
+body {
+  background-color: var(--color-background);
+  margin: 0;
+  padding: 0;
+}
