@@ -27,7 +27,11 @@ const AlertTable = ({ data }) => {
                   className={`px-4 py-3 font-black ${
                     entry.status === "benign"
                       ? "text-[var(--color-success)]"
-                      : "text-[var(--color-danger)]"
+                      : entry.status === "malicious"
+                      ? "text-[var(--color-danger)]"
+                      : entry.status === "noteworthy"
+                      ? "text-[var(--color-warning)]"
+                      : ""
                   }`}
                 >
                   {entry.attackType}
