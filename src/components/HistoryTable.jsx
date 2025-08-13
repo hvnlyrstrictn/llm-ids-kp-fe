@@ -61,7 +61,11 @@ const HistoryTable = ({ logs, range, setRange, customRange, setCustomRange }) =>
                 className={`py-2 px-3 font-bold ${
                   log.status === "benign"
                     ? "text-[var(--color-success)]"
-                    : "text-[var(--color-danger)]"
+                    : log.status === "malicious"
+                    ? "text-[var(--color-danger)]"
+                    : log.status === "noteworthy"
+                    ? "text-[var(--color-warning)]"
+                    : ""
                 }`}
               >
                 {log.attackType}

@@ -11,15 +11,32 @@ const ExportModal = ({ isOpen, onClose, logs = [] }) => {
 
   if (!isOpen) return null;
 
+  const parsePorts = (log) => {
+    const desc = (log?.description || "").toLowerCase();
+
+    const m = /from\s+(\d{1,3}(?:\.\d{1,3}){3})(?::(\d+))?.*?to\s+(\d{1,3}(?:\.\d{1,3}){3})(?::(\d+))?/i.exec(desc);
+
+    const srcPort = log?.srcPort || (m?.[2] ?? "");
+    const dstPort = log?.dstPort || (m?.[4] ?? "");
+
+    // fallback
+    const dstMatch = typeof log?.destination === "string" && log.destination.includes(":")
+      ? /:(\d+)$/.exec(log.destination)
+      : null;
+
+    return {
+      srcPort: srcPort || "",
+      dstPort: dstPort || dstMatch?.[1] || "", 
+    };
+  };
+
   const handleExport = () => {
     console.log("Logs to export:", logs);
-    // ✅ Pastikan logs tidak kosong
     if (!Array.isArray(logs) || logs.length === 0) {
       alert("No logs available to export!");
       return;
     }
 
-    // ✅ Filter by date (optional)
     let filtered = logs.filter(Boolean); // buang null/undefined
 
     if (startDate && endDate) {
@@ -29,7 +46,6 @@ const ExportModal = ({ isOpen, onClose, logs = [] }) => {
       });
     }
 
-    // ✅ Filter by status (benign/malicious)
     if (filter !== "all") {
       filtered = filtered.filter((log) => log.status === filter);
     }
@@ -39,17 +55,19 @@ const ExportModal = ({ isOpen, onClose, logs = [] }) => {
       return;
     }
 
-    // ✅ Pastikan semua key ada (biar CSV rapi)
-    const cleanLogs = filtered.map((log) => ({
-      Time: log.time || "-",
-      "Attack Type": log.attackType || "-",
-      "Source IP": log.source || "-",
-      "Destination IP": log.destination || "-",
-      Status: log.status || "-",
-      Description: log.description || "-",
-    }));
+    const cleanLogs = filtered.map((log) => {
+      const { srcPort, dstPort } = parsePorts(log);
 
-    // ✅ Buat CSV
+      return {
+        Time: log.time || "-",
+        "Attack Type": log.attackType || "-",
+        "Source IP": log.source || "-",
+        "Source Port": srcPort || "-",
+        "Destination IP": (log.destination || "-").split(":")[0],
+        "Destination Port": dstPort || "-",
+      }
+    })
+
     const csvConfig = mkConfig({
       filename: `IDS_Logs_${new Date().toISOString().slice(0, 10)}`,
       fieldSeparator: ",",
