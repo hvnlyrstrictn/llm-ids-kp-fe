@@ -3,6 +3,7 @@ import axios from "axios";
 import AlertTable from "../components/AlertTable";
 import StatusPieChart from "../components/PieChart";
 import Events from "../components/Events";
+import { set } from "date-fns";
 
 const Dashboard = () => {
   const [data, setData] = useState([]);
@@ -12,10 +13,15 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://localhost:3001/alerts");
-        setData(res.data);
+        const [alertsRes, vncRes] = await Promise.allSettled([
+          axios.get("http://localhost:3001/alerts")
+        ]);
+
+        const alerts = alertsRes.status === "fulfilled" ? alertsRes.value.data : [];
+
+        setData(alerts.sort((a,b)=> new Date(b.time) - new Date(a.time)));
       } catch (error) {
-        console.error("Error fetching alerts:", error);
+        console.error("Error fetching data:", error);
       }
     };
 
@@ -41,12 +47,12 @@ const Dashboard = () => {
       <div className="mt-10 px-4 md:px-8 space-y-6">
         {/* ⬆️ Top grid section: 3 columns */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <StatusPieChart data={data} className="mt-4" />  {/* ✅ kirim data */}
-          <Events data={data} />                            {/* ✅ kirim data */}
+          <StatusPieChart data={data} className="mt-4" />  
+          <Events data={data} />                            
         </div>
 
         {/* ⬇️ Table stays full width but matches padding */}
-        <AlertTable data={data} />                          {/* ✅ kirim data */}
+        <AlertTable data={data} />                          
       </div>
     </div>
   );

@@ -5,7 +5,6 @@ const getStatusCount = (logs) => {
   const count = {};
 
   logs.forEach((log) => {
-    // 👇 turn status into a chart label
     let type =
       log.status === "benign"
         ? "Benign"
@@ -13,7 +12,6 @@ const getStatusCount = (logs) => {
         ? "Noteworthy"
         : log.attackType || "Unknown";
 
-    // 👇 normalize attack names so they’re consistent
     const lower = (type || "").toLowerCase();
     if (type !== "Benign" && type !== "Noteworthy") {
       if (lower.includes("brute")) type = "Brute Force";
@@ -32,16 +30,15 @@ const getStatusCount = (logs) => {
     count[type] = (count[type] || 0) + 1;
   });
 
-  // 🎨 colors (added Noteworthy = orange)
   const colors = {
-    Benign: "#3E30D9",        // purple/blue
-    Noteworthy: "#F59E0B",    // orange (VNC etc.)
-    "Brute Force": "#ED3939", // red
-    "Port Scan": "#F4933C",   // orange-ish
-    DDoS: "#FF5733",          // red-orange
-    "SQL Injection": "#008080", // teal
-    Malware: "#800080",       // purple
-    Unknown: "#808080",       // gray
+    Benign: "#3E30D9",
+    Noteworthy: "#F59E0B",
+    "Brute Force": "#ED3939",
+    "Port Scan": "#F4933C",
+    DDoS: "#FF5733",
+    "SQL Injection": "#008080",
+    Malware: "#800080",
+    Unknown: "#808080",
   };
 
   return Object.entries(count).map(([name, value]) => ({

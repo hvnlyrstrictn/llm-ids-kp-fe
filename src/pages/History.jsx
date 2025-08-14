@@ -1,4 +1,3 @@
-// src/pages/History.jsx
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import HistoryTable from "../components/HistoryTable";
