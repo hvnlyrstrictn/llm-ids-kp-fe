@@ -30,6 +30,9 @@ const ExportModal = ({ isOpen, onClose, logs = [] }) => {
     };
   };
 
+  const toStartOfDay = (date) => new Date(date.setHours(0, 0, 0, 0));
+  const toEndOfDay = (date) => new Date(date.setHours(23, 59, 59, 999));
+  
   const handleExport = () => {
     console.log("Logs to export:", logs);
     if (!Array.isArray(logs) || logs.length === 0) {
@@ -40,9 +43,12 @@ const ExportModal = ({ isOpen, onClose, logs = [] }) => {
     let filtered = logs.filter(Boolean); // buang null/undefined
 
     if (startDate && endDate) {
+      const start = toStartOfDay(new Date(startDate));
+      const end = toEndOfDay(new Date(endDate));
+
       filtered = filtered.filter((log) => {
         const logTime = new Date(log.time);
-        return logTime >= startDate && logTime <= endDate;
+        return logTime >= start && logTime <= end;
       });
     }
 
